@@ -2,9 +2,15 @@
 
 Site de uma açaiteria fictícia onde o cliente **monta o próprio copo** e envia o pedido já pronto pelo **WhatsApp**. Projeto de demonstração feito para portfólio.
 
-🔗 **Ver ao vivo:** `https://SEU-USUARIO.github.io/acai-vibe/` *(troque pelo seu link depois de publicar)*
+🔗 **Ver ao vivo:** [vitoriagxz.github.io/acai-vibe](https://vitoriagxz.github.io/acai-vibe/)
 
-![Prévia do site](prints/hero.png)
+![Tela inicial](prints/hero.png)
+
+![Acompanhamentos](prints/acompanhamento.png)
+
+![Montando o copo](prints/montagem.png)
+
+![Janela de entrega e pagamento](prints/pedidos.png)
 
 ## O que o site faz
 
