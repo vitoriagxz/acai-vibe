@@ -1,10 +1,13 @@
 package com.acaivibe.backend.service;
 
+import com.acaivibe.backend.dto.PedidoDetalhe;
 import com.acaivibe.backend.dto.PedidoRequest;
 import com.acaivibe.backend.model.Pedido;
+import com.acaivibe.backend.model.StatusPedido;
 import com.acaivibe.backend.repository.PedidoRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
@@ -51,5 +54,18 @@ public class PedidoService {
         p.setObservacoes(r.observacoes());
         p.setTotal(total);
         return repository.save(p);
+    }
+
+    @Transactional(readOnly = true)
+    public List<PedidoDetalhe> listar() {
+        return repository.findAllByOrderByCriadoEmDesc().stream().map(PedidoDetalhe::de).toList();
+    }
+
+    @Transactional
+    public PedidoDetalhe atualizarStatus(Long id, StatusPedido status) {
+        Pedido p = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido não encontrado"));
+        p.setStatus(status);
+        return PedidoDetalhe.de(repository.save(p));
     }
 }
