@@ -2,6 +2,7 @@
    CONFIGURAÇÃO (troque pelos dados reais da loja):
    WHATS = número com DDI+DDD (ex.: 5581999999999) | FREE = acompanhamentos grátis | EXTRA = preço de cada extra
    S = tamanhos e preços | T = lista de acompanhamentos (k = id do desenho SVG, p = posição do desenho no copo) */
+const API='http://localhost:8080';
 const WHATS='5581900000000',FREE=3,EXTRA=2;
 const S=[{n:'Pequeno',ml:300,p:14,w:210},{n:'Médio',ml:500,p:19,w:260},{n:'Grande',ml:700,p:25,w:310}];
 const T=[
@@ -46,6 +47,8 @@ function order(ev){
   const v=id=>F(id).value.trim();
   const L=['*🍇 NOVO PEDIDO · AÇAÍ VIBE*','','*👤 Cliente:* '+v('nome'),'','*🥤 Pedido*','• Açaí '+s.n+' ('+s.ml+' ml)','• Acompanhamentos ('+n+'): '+ac,'','*📍 Entrega*',v('rua')+', nº '+v('num')+(v('comp')?' · '+v('comp'):''),'Bairro: '+v('bairro'),'CEP: '+v('cep'),'Cidade: '+v('cidade'),v('ref')?'Referência: '+v('ref'):null,'','*💳 Pagamento:* '+pay,pay==='Dinheiro'&&v('troco')?'Troco para: '+v('troco'):null,'','*💰 Total: R$ '+tot+'* (sem a taxa de entrega)',v('obs')?'':null,v('obs')?'*📝 Obs.:* '+v('obs'):null].filter(x=>x!==null).join('\n');
   const url='https://wa.me/'+WHATS+'?text='+encodeURIComponent(L);
+  const dados={nome:v('nome'),cep:v('cep'),rua:v('rua'),numero:v('num'),bairro:v('bairro'),cidade:v('cidade'),complemento:v('comp'),referencia:v('ref'),tamanho:['PEQUENO','MEDIO','GRANDE'][si],acompanhamentos:[...on],pagamento:pay,troco:v('troco'),observacoes:v('obs')};
+fetch(API+'/pedidos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)}).catch(()=>console.warn('API fora do ar, seguindo só com o WhatsApp'));
   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();closeM();
 }
 F('f').addEventListener('submit',order);
