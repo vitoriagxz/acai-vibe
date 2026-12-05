@@ -25,7 +25,7 @@
 
 <nav>
   <div class="logo"><svg width="26" height="32" viewBox="0 0 120 150"><use href="#cup"/></svg>Açaí Vibe</div>
-  <div><a href="#acomp">Acompanhamentos</a><a href="#monte">Monte o seu</a><a class="btn" href="#monte">Pedir</a></div>
+  <div><a href="#acomp">Acompanhamentos</a><a href="#monte">Monte o seu</a><a href="#" id="meus">Meus pedidos</a><a class="btn" href="#monte">Pedir</a></div>
 </nav>
 
 <header class="hero">
@@ -61,7 +61,6 @@
       <div id="sizes"></div>
       <h3 class="step">2 · Escolha os acompanhamentos</h3>
       <div id="chips" style="margin-bottom:34px"></div>
-      
     </div>
     <div class="panel">
       <svg class="mycup" id="mycup" viewBox="-6 -30 132 190"><use href="#cup" width="120" height="150"/></svg>
@@ -111,6 +110,7 @@
         <small>A taxa de entrega é combinada com a loja pelo WhatsApp.</small>
       </form>
 </div><button class="cta" type="submit" form="f">Enviar pedido pelo WhatsApp</button></div></div>
+<div class="modal" id="mmeus" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mmt"><button class="x" id="mmx" type="button" aria-label="Fechar">×</button><h3 id="mmt">Meus pedidos</h3><p class="msum" id="mmq"></p><div id="mmlist"></div><button class="ghostbtn" id="mmsair" type="button">Sair da conta</button></div></div>
 <div class="bar" id="bar"><span id="bt"></span><button class="cta" id="wa2" type="button">Pedir</button></div>
 
 <script src="script.js" defer></script>

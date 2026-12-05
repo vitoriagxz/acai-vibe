@@ -56,6 +56,16 @@ public class Pedido {
 
     private LocalDateTime criadoEm = LocalDateTime.now();
 
+    private String emailCliente;
+
+    public String getEmailCliente() {
+        return emailCliente;
+    }
+
+    public void setEmailCliente(String emailCliente) {
+        this.emailCliente = emailCliente;
+    }
+
     public Long getId() {
         return id;
     }

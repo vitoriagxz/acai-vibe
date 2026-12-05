@@ -14,6 +14,7 @@ public class CorsConfig implements WebMvcConfigurer {
                         "http://localhost:5500",
                         "http://127.0.0.1:5500",
                         "https://vitoriagxz.github.io")
-                .allowedMethods("GET", "POST", "PATCH", "PUT", "DELETE");
+                .allowedMethods("GET", "POST", "PATCH", "PUT", "DELETE")
+                .allowedHeaders("Authorization", "Content-Type");
     }
 }

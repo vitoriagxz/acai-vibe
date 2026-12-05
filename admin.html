@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Açaí Vibe · Painel</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2be2"/><stop offset="1" stop-color="#37096b"/></linearGradient>
+<radialGradient id="gD" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#a54bff"/><stop offset="1" stop-color="#4a1590"/></radialGradient>
+<symbol id="cup" viewBox="0 0 120 150"><path d="M10 60H110L97 141Q96 146 89 146H31Q24 146 23 141Z" fill="url(#gA)"/><path d="M21 72L27 134" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/><path d="M8 62Q4 20 60 8Q116 20 112 62Z" fill="url(#gD)"/><g fill="none" stroke="#c98bff" stroke-linecap="round" stroke-width="3" opacity=".7"><path d="M20 52Q40 40 60 50T100 46"/><path d="M26 36Q55 22 90 34"/></g><rect x="4" y="56" width="112" height="11" rx="5.5" fill="#f3e8ff"/></symbol>
+</defs></svg>
+
+<div class="band">
+  <div class="top">
+    <div class="logo"><svg viewBox="0 0 120 150"><use href="#cup"/></svg>Açaí Vibe<span class="tag">Painel</span></div>
+    <div class="who"><span id="quem"></span><button id="rf" class="pill ghost" type="button">Atualizar</button><button id="out" class="pill" type="button">Sair</button></div>
+  </div>
+  <div class="hello">
+    <h1>Pedidos da loja</h1>
+    <p id="info">Carregando…</p>
+    <div class="filtros"><button data-f="hoje" class="on" type="button">Hoje</button><button data-f="todos" type="button">Todos</button></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 40Q180 90 360 50T720 40T1080 60T1440 30V90H0Z"/></svg>
+</div>
+
+<main>
+  <section class="stats" id="stats"></section>
+  <section class="board" id="board"></section>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

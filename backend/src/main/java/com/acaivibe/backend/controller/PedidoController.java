@@ -9,6 +9,7 @@ import com.acaivibe.backend.service.PedidoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,10 +31,16 @@ public class PedidoController {
     }
 
     @PostMapping
-    public ResponseEntity<PedidoResponse> criar(@Valid @RequestBody PedidoRequest request) {
-        Pedido p = service.criar(request);
+    public ResponseEntity<PedidoResponse> criar(@Valid @RequestBody PedidoRequest request,
+                                                Authentication authentication) {
+        Pedido p = service.criar(request, authentication.getName());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new PedidoResponse(p.getId(), p.getTotal(), p.getStatus()));
+    }
+
+    @GetMapping("/meus")
+    public List<PedidoDetalhe> meus(Authentication authentication) {
+        return service.listarDoCliente(authentication.getName());
     }
 
     @GetMapping

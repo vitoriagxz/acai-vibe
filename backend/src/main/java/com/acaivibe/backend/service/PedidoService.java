@@ -29,7 +29,7 @@ public class PedidoService {
         this.repository = repository;
     }
 
-    public Pedido criar(PedidoRequest r) {
+    public Pedido criar(PedidoRequest r, String emailCliente) {
         List<String> acomp = r.acompanhamentos().stream().distinct().toList();
         if (!VALIDOS.containsAll(acomp)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Acompanhamento inválido");
@@ -39,6 +39,7 @@ public class PedidoService {
         BigDecimal total = r.tamanho().getPreco().add(EXTRA.multiply(BigDecimal.valueOf(extras)));
 
         Pedido p = new Pedido();
+        p.setEmailCliente(emailCliente);
         p.setNome(r.nome());
         p.setCep(r.cep());
         p.setRua(r.rua());
@@ -59,6 +60,11 @@ public class PedidoService {
     @Transactional(readOnly = true)
     public List<PedidoDetalhe> listar() {
         return repository.findAllByOrderByCriadoEmDesc().stream().map(PedidoDetalhe::de).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<PedidoDetalhe> listarDoCliente(String email) {
+        return repository.findByEmailClienteOrderByCriadoEmDesc(email).stream().map(PedidoDetalhe::de).toList();
     }
 
     @Transactional
